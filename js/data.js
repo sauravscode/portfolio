@@ -97,33 +97,53 @@ const DATA = {
   books: [
     {
       title: "Verukal",
+      kicker: "1966 · Novel, Malayalam",
+      subtitle: "Roots",
       author: "Malayattoor Ramakrishnan",
       href: "https://en.wikipedia.org/wiki/Verukal",
-      note: ""
+      about: "Raghu goes back to his ancestral village to sell the family home and pay for a mansion in the city. Among the sisters and neighbours he grew up with, a flood of memories changes his mind.",
+      themes: ["Roots", "Memory", "Family", "Home"],
+      accent: "#C98A62"
     },
     {
       title: "The God of Small Things",
+      kicker: "1997 · Novel, Booker Prize",
+      subtitle: "",
       author: "Arundhati Roy",
       href: "https://en.wikipedia.org/wiki/The_God_of_Small_Things",
-      note: ""
+      about: "Twins Estha and Rahel grow up in Ayemenem, Kerala, in the shadow of a family tragedy, against the caste discrimination and political upheaval of the 1960s.",
+      themes: ["Caste", "Childhood", "Family", "Postcolonial India"],
+      accent: "#7FAE84"
     },
     {
       title: "The Ivory Throne",
+      kicker: "2016 · History",
+      subtitle: "Chronicles of the House of Travancore",
       author: "Manu S. Pillai",
       href: "https://en.wikipedia.org/wiki/The_Ivory_Throne",
-      note: ""
+      about: "The life of Sethu Lakshmi Bayi, regent of Travancore: a matrilineal royal court, a bitter rivalry within the family, and the end of the monarchy in independent India.",
+      themes: ["Travancore", "Matriliny", "Power", "The end of a kingdom"],
+      accent: "#CDAE68"
     },
     {
       title: "Phantoms in the Brain",
+      kicker: "1998 · Popular science",
+      subtitle: "Probing the Mysteries of the Human Mind",
       author: "V. S. Ramachandran & Sandra Blakeslee",
       href: "https://en.wikipedia.org/wiki/Phantoms_in_the_Brain",
-      note: "Really interesting aspects of being human."
+      about: "Through patients with phantom limbs, the Capgras delusion and other disorders, a neuroscientist shows how the brain builds our sense of body, mind and self.",
+      themes: ["Neuroscience", "Perception", "Consciousness", "The self"],
+      accent: "#A99AD6"
     },
     {
       title: "My Life in Full",
+      kicker: "2021 · Memoir",
+      subtitle: "Work, Family, and Our Future",
       author: "Indra Nooyi",
       href: "https://en.wikipedia.org/wiki/Indra_Nooyi",
-      note: "Really inspiring."
+      about: "The former chair and CEO of PepsiCo on her path from Madras to the top of a global company, and on making work and family fit together.",
+      themes: ["Leadership", "Work", "Family", "The future"],
+      accent: "#79A6CE"
     }
   ]
 };
