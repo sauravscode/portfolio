@@ -210,11 +210,10 @@ export function render() {
     return;
   }
 
-  const countSpan = el("span", "photo-count");
-  countSpan.textContent = `${resolved.length} photographs`;
-  sub.append(countSpan);
   if (instagramLink) {
-    sub.append(document.createTextNode(" · "), instagramLink);
+    sub.append(document.createTextNode("A few of my favourites. More on "), instagramLink);
+  } else {
+    sub.append(document.createTextNode("A few of my favourites."));
   }
 
   const wrap = el("div", "wrap");
@@ -233,11 +232,7 @@ export function render() {
 
   const refreshCount = () => {
     const visible = lightboxPhotos.filter((photo) => !photo.broken).length;
-    if (visible === 0) {
-      showEmpty();
-      return;
-    }
-    countSpan.textContent = `${visible} photographs`;
+    if (visible === 0) showEmpty();
   };
 
   function applyShotSources(img, sources) {
