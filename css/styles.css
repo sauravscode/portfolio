@@ -1149,14 +1149,6 @@ html.is-locked {
   letter-spacing: 0.08em;
 }
 
-.book-kicker {
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
-}
-
 .book-title {
   font-family: var(--font-serif);
   font-style: italic;
@@ -1206,19 +1198,6 @@ a.book-title:focus-visible {
   color: var(--ink);
   max-width: 34em;
   font-style: italic;
-}
-
-.book-themes {
-  margin-top: 1rem;
-  color: var(--accent, var(--muted));
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.8;
-}
-
-.book-theme {
-  white-space: nowrap;
 }
 
 .book-empty {

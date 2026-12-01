@@ -44,9 +44,6 @@ export function render() {
 
     const body = el("div", "book-body");
 
-    const kicker = typeof book.kicker === "string" ? book.kicker.trim() : "";
-    if (kicker) body.append(el("p", "book-kicker mono", kicker));
-
     const link = extLink("book-title", title, book.href);
     if (link) {
       link.setAttribute("aria-label", `${title} on Wikipedia (opens in a new tab)`);
@@ -66,18 +63,6 @@ export function render() {
 
     const note = typeof book.note === "string" ? book.note.trim() : "";
     if (note) body.append(el("p", "book-note", note));
-
-    const themes = Array.isArray(book.themes)
-      ? book.themes.map((theme) => (typeof theme === "string" ? theme.trim() : "")).filter((theme) => theme)
-      : [];
-    if (themes.length) {
-      const line = el("p", "book-themes mono");
-      themes.forEach((theme, i) => {
-        if (i) line.append(document.createTextNode(" / "));
-        line.append(el("span", "book-theme", theme));
-      });
-      body.append(line);
-    }
 
     item.append(body);
     list.append(item);
