@@ -1,9 +1,10 @@
 import { D, PAGE, renderHeader, renderFooter, initReveals } from "./core.js";
 import * as home from "./home.js";
 import * as photography from "./photography.js";
+import * as books from "./books.js";
 import * as about from "./about.js";
 
-const PAGES = { home, photography, about };
+const PAGES = { home, photography, books, about };
 
 renderHeader(PAGE);
 renderFooter();

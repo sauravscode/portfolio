@@ -92,7 +92,40 @@ const DATA = {
       { publicId: "DSC_0679", ratio: 1.699,  caption: "Platform, steam railway" },
       { publicId: "DSC_0076", ratio: 1.5002, caption: "Winter fair" }
     ]
-  }
+  },
+
+  books: [
+    {
+      title: "Verukal",
+      author: "Malayattoor Ramakrishnan",
+      href: "https://en.wikipedia.org/wiki/Verukal",
+      note: ""
+    },
+    {
+      title: "The God of Small Things",
+      author: "Arundhati Roy",
+      href: "https://en.wikipedia.org/wiki/The_God_of_Small_Things",
+      note: ""
+    },
+    {
+      title: "The Ivory Throne",
+      author: "Manu S. Pillai",
+      href: "https://en.wikipedia.org/wiki/The_Ivory_Throne",
+      note: ""
+    },
+    {
+      title: "Phantoms in the Brain",
+      author: "V. S. Ramachandran & Sandra Blakeslee",
+      href: "https://en.wikipedia.org/wiki/Phantoms_in_the_Brain",
+      note: "Really interesting aspects of being human."
+    },
+    {
+      title: "My Life in Full",
+      author: "Indra Nooyi",
+      href: "https://en.wikipedia.org/wiki/Indra_Nooyi",
+      note: "Really inspiring."
+    }
+  ]
 };
 
 window.DATA = DATA;

@@ -220,6 +220,7 @@ export function renderHeader(page = PAGE) {
 
   const links = [
     { label: "Photography", href: `${ROOT}photography/`, page: "photography" },
+    { label: "Books", href: `${ROOT}books/`, page: "books" },
     { label: "About", href: `${ROOT}about/`, page: "about" }
   ];
 
