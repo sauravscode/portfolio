@@ -971,3 +971,122 @@ html.is-locked {
   height: 20px;
   flex: none;
 }
+
+.work-reveal {
+  display: grid;
+  max-width: 38em;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  cursor: default;
+}
+
+.work-reveal .work-text,
+.work-reveal .work-term {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.work-reveal .work-text {
+  margin-top: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.work-term {
+  align-self: stretch;
+  overflow-wrap: anywhere;
+  background: #050805;
+  color: #4AF626;
+  font-family: "Ubuntu Mono", var(--font-mono);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  line-height: 1.5;
+  border: 1px solid rgba(74, 246, 38, 0.18);
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.35);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.work-term-bar {
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid rgba(74, 246, 38, 0.25);
+  font-size: 0.75rem;
+  color: rgba(74, 246, 38, 0.55);
+}
+
+.work-term-body {
+  padding: 1rem 1.25rem;
+}
+
+.work-term-host {
+  font-weight: 700;
+  color: #8CFF6E;
+}
+
+.work-term-path {
+  color: rgba(74, 246, 38, 0.65);
+}
+
+.work-term-out {
+  white-space: pre-wrap;
+}
+
+.work-reveal:hover .work-term,
+.work-reveal:focus-visible .work-term,
+.work-reveal:focus-within .work-term {
+  opacity: 1;
+}
+
+.work-reveal:hover .work-text,
+.work-reveal:focus-visible .work-text,
+.work-reveal:focus-within .work-text {
+  opacity: 0;
+}
+
+.work-term-line {
+  opacity: 0;
+}
+
+.work-reveal:hover .work-term-line,
+.work-reveal:focus-visible .work-term-line,
+.work-reveal:focus-within .work-term-line {
+  animation: work-term-in 60ms linear forwards;
+  animation-delay: calc(var(--i, 0) * 220ms + 150ms);
+}
+
+.work-term-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: currentColor;
+  animation: work-blink 1s steps(1) infinite;
+}
+
+.work-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.25em;
+  background: var(--muted);
+  opacity: 0.6;
+  vertical-align: baseline;
+  animation: work-blink 1s steps(1) infinite;
+}
+
+@keyframes work-term-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes work-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-reveal:is(:hover, :focus-visible, :focus-within) .work-term-line {
+    opacity: 1;
+  }
+}

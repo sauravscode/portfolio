@@ -6,7 +6,7 @@ const DATA = {
     socials: {
       github: "https://github.com/sauravscode",
       linkedin: "https://www.linkedin.com/in/sauravsnair/",
-      instagram: "https://www.instagram.com/picsxarchive/"
+      instagram: "https://www.instagram.com/saurav.img/"
     }
   },
 
@@ -62,11 +62,23 @@ const DATA = {
     quote: "Any sufficiently advanced technology is indistinguishable from magic.",
     quoteAuthor: "Arthur C. Clarke",
     text:
-      "At Lancashire Teaching Hospitals I help build and run k8tre: a multi-trust, " +
+      "At Lancashire Teaching Hospitals I help build and run karectl: a multi-trust, " +
       "GitOps-driven Kubernetes platform for NHS Trusted Research Environments. It " +
       "gives research teams a secure place to work with sensitive data, without that " +
       "data ever leaving safe hands — single sign-on, distributed storage, enforced " +
-      "network policy, and delivery toward SATRE compliance."
+      "network policy, and delivery toward SATRE compliance.",
+    terminal: {
+      host: "saurav@karectl",
+      lines: [
+        { cmd: "whoami" },
+        { out: "saurav · software & infrastructure engineer" },
+        { cmd: "cat ~/work/karectl" },
+        { out: "multi-trust, GitOps-driven Kubernetes for NHS Trusted Research Environments" },
+        { cmd: "ls ~/after-hours" },
+        { out: "red-team/    agentic AI that attacks my own clusters, so weak spots surface before anyone else finds them" },
+        { out: "hackathons/  from multilingual NLP to open-source software testing" }
+      ]
+    }
   },
 
   photography: {

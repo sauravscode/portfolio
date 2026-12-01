@@ -66,9 +66,80 @@ function renderWork() {
   }
 
   const workText = typeof D.work.text === "string" ? D.work.text.trim() : "";
-  if (workText) wrap.append(el("p", "work-text", workText));
+  const terminal = D.work.terminal && typeof D.work.terminal === "object"
+    ? D.work.terminal
+    : null;
+  const lines = terminal && Array.isArray(terminal.lines)
+    ? terminal.lines.filter((line) => line && typeof line === "object")
+    : [];
+
+  if (lines.length) {
+    wrap.append(buildWorkReveal(workText, terminal, lines));
+  } else if (workText) {
+    wrap.append(el("p", "work-text", workText));
+  }
 
   section.append(wrap);
+}
+
+function buildWorkTermPrompt(host) {
+  const prompt = el("span", "work-term-prompt");
+  prompt.append(el("span", "work-term-host", host));
+  prompt.append(el("span", "work-term-path", ":~$"));
+  return prompt;
+}
+
+function buildWorkReveal(text, terminal, lines) {
+  const reveal = el("div", "work-reveal");
+  reveal.setAttribute("tabindex", "0");
+  reveal.setAttribute("role", "group");
+  reveal.setAttribute("aria-label", "Work, with a terminal view");
+  reveal.addEventListener("click", () => reveal.focus({ preventScroll: true }));
+
+  const prose = el("p", "work-text", text);
+  const caret = el("span", "work-caret");
+  caret.setAttribute("aria-hidden", "true");
+  prose.append(caret);
+  reveal.append(prose);
+
+  const term = el("div", "work-term");
+
+  const host = typeof terminal.host === "string" && terminal.host.trim()
+    ? terminal.host.trim()
+    : "saurav@karectl";
+
+  const bar = el("div", "work-term-bar", `${host}: ~`);
+  bar.setAttribute("aria-hidden", "true");
+  term.append(bar);
+
+  const body = el("div", "work-term-body");
+
+  lines.forEach((line, index) => {
+    const row = el("div", "work-term-line");
+    row.style.setProperty("--i", String(index));
+
+    if (typeof line.cmd === "string" && line.cmd.trim()) {
+      row.append(buildWorkTermPrompt(host));
+      row.append(document.createTextNode(" "));
+      row.append(el("span", "work-term-cmd", line.cmd.trim()));
+    } else if (typeof line.out === "string" && line.out.trim()) {
+      row.append(el("span", "work-term-out", line.out.trim()));
+    }
+
+    body.append(row);
+  });
+
+  const cursorLine = el("div", "work-term-line");
+  cursorLine.style.setProperty("--i", String(lines.length));
+  cursorLine.append(buildWorkTermPrompt(host));
+  cursorLine.append(document.createTextNode(" "));
+  cursorLine.append(el("span", "work-term-cursor"));
+  body.append(cursorLine);
+
+  term.append(body);
+  reveal.append(term);
+
+  return reveal;
 }
 
 function renderContact() {
