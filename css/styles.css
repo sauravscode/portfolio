@@ -971,3 +971,256 @@ html.is-locked {
   height: 20px;
   flex: none;
 }
+
+.work-reveal {
+  display: grid;
+  max-width: 38em;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  cursor: default;
+}
+
+.work-reveal .work-text,
+.work-reveal .work-term {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.work-reveal .work-text {
+  margin-top: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.work-term {
+  align-self: stretch;
+  overflow-wrap: anywhere;
+  background: #050805;
+  color: #4AF626;
+  font-family: "Ubuntu Mono", var(--font-mono);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  line-height: 1.5;
+  border: 1px solid rgba(74, 246, 38, 0.18);
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.35);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.work-term-bar {
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid rgba(74, 246, 38, 0.25);
+  font-size: 0.75rem;
+  color: rgba(74, 246, 38, 0.55);
+}
+
+.work-term-body {
+  padding: 1rem 1.25rem;
+}
+
+.work-term-host {
+  font-weight: 700;
+  color: #8CFF6E;
+}
+
+.work-term-path {
+  color: rgba(74, 246, 38, 0.65);
+}
+
+.work-term-out {
+  white-space: pre-wrap;
+}
+
+.work-reveal:hover .work-term,
+.work-reveal:focus-visible .work-term,
+.work-reveal:focus-within .work-term {
+  opacity: 1;
+}
+
+.work-reveal:hover .work-text,
+.work-reveal:focus-visible .work-text,
+.work-reveal:focus-within .work-text {
+  opacity: 0;
+}
+
+.work-term-line {
+  opacity: 0;
+}
+
+.work-reveal:hover .work-term-line,
+.work-reveal:focus-visible .work-term-line,
+.work-reveal:focus-within .work-term-line {
+  animation: work-term-in 60ms linear forwards;
+  animation-delay: calc(var(--i, 0) * 220ms + 150ms);
+}
+
+.work-term-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: currentColor;
+  animation: work-blink 1s steps(1) infinite;
+}
+
+.work-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.25em;
+  background: var(--muted);
+  opacity: 0.6;
+  vertical-align: baseline;
+  animation: work-blink 1s steps(1) infinite;
+}
+
+@keyframes work-term-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes work-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-reveal:is(:hover, :focus-visible, :focus-within) .work-term-line {
+    opacity: 1;
+  }
+}
+
+.books {
+  padding-bottom: clamp(80px, 14vh, 160px);
+}
+
+.books-lede {
+  font-family: var(--font-serif);
+  color: var(--muted);
+  max-width: 34em;
+  font-size: clamp(1.2rem, 1.6vw, 1.375rem);
+  line-height: 1.6;
+  margin-top: 1.25rem;
+}
+
+.book-list {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  padding-block: clamp(1.75rem, 4vh, 2.75rem);
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--accent, var(--muted));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease);
+}
+
+.book:hover::before,
+.book:focus-within::before {
+  transform: scaleX(1);
+}
+
+.book-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.book-num {
+  color: var(--accent, var(--muted));
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.book-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+  min-height: 24px;
+}
+
+a.book-title:hover,
+a.book-title:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--accent, currentColor);
+}
+
+.book-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  margin-top: 0.35rem;
+}
+
+.book-author {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.book-about {
+  margin-top: 1rem;
+  max-width: 34em;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.book-note {
+  margin-top: 0.75rem;
+  color: var(--ink);
+  max-width: 34em;
+  font-style: italic;
+}
+
+.book-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book::before {
+    transition: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .book {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 379.98px) {
+  .head-inner {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}

@@ -6,7 +6,7 @@ const DATA = {
     socials: {
       github: "https://github.com/sauravscode",
       linkedin: "https://www.linkedin.com/in/sauravsnair/",
-      instagram: "https://www.instagram.com/picsxarchive/"
+      instagram: "https://www.instagram.com/saurav.img/"
     }
   },
 
@@ -62,11 +62,23 @@ const DATA = {
     quote: "Any sufficiently advanced technology is indistinguishable from magic.",
     quoteAuthor: "Arthur C. Clarke",
     text:
-      "At Lancashire Teaching Hospitals I help build and run k8tre: a multi-trust, " +
+      "At Lancashire Teaching Hospitals I help build and run karectl: a multi-trust, " +
       "GitOps-driven Kubernetes platform for NHS Trusted Research Environments. It " +
       "gives research teams a secure place to work with sensitive data, without that " +
       "data ever leaving safe hands — single sign-on, distributed storage, enforced " +
-      "network policy, and delivery toward SATRE compliance."
+      "network policy, and delivery toward SATRE compliance.",
+    terminal: {
+      host: "saurav@karectl",
+      lines: [
+        { cmd: "whoami" },
+        { out: "saurav · software & infrastructure engineer" },
+        { cmd: "cat ~/work/karectl" },
+        { out: "multi-trust, GitOps-driven Kubernetes for NHS Trusted Research Environments" },
+        { cmd: "ls ~/after-hours" },
+        { out: "red-team/    agentic AI that attacks my own clusters, so weak spots surface before anyone else finds them" },
+        { out: "hackathons/  from multilingual NLP to open-source software testing" }
+      ]
+    }
   },
 
   photography: {
@@ -80,7 +92,50 @@ const DATA = {
       { publicId: "DSC_0679", ratio: 1.699,  caption: "Platform, steam railway" },
       { publicId: "DSC_0076", ratio: 1.5002, caption: "Winter fair" }
     ]
-  }
+  },
+
+  books: [
+    {
+      title: "Verukal",
+      subtitle: "Roots",
+      author: "Malayattoor Ramakrishnan",
+      href: "https://en.wikipedia.org/wiki/Verukal",
+      about: "Raghu goes back to his ancestral village to sell the family home and pay for a mansion in the city. Among the sisters and neighbours he grew up with, a flood of memories changes his mind.",
+      accent: "#C98A62"
+    },
+    {
+      title: "The God of Small Things",
+      subtitle: "",
+      author: "Arundhati Roy",
+      href: "https://en.wikipedia.org/wiki/The_God_of_Small_Things",
+      about: "Twins Estha and Rahel grow up in Ayemenem, Kerala, in the shadow of a family tragedy, against the caste discrimination and political upheaval of the 1960s.",
+      accent: "#7FAE84"
+    },
+    {
+      title: "The Ivory Throne",
+      subtitle: "Chronicles of the House of Travancore",
+      author: "Manu S. Pillai",
+      href: "https://en.wikipedia.org/wiki/The_Ivory_Throne",
+      about: "The life of Sethu Lakshmi Bayi, regent of Travancore: a matrilineal royal court, a bitter rivalry within the family, and the end of the monarchy in independent India.",
+      accent: "#CDAE68"
+    },
+    {
+      title: "Phantoms in the Brain",
+      subtitle: "Probing the Mysteries of the Human Mind",
+      author: "V. S. Ramachandran & Sandra Blakeslee",
+      href: "https://en.wikipedia.org/wiki/Phantoms_in_the_Brain",
+      about: "Through patients with phantom limbs, the Capgras delusion and other disorders, a neuroscientist shows how the brain builds our sense of body, mind and self.",
+      accent: "#A99AD6"
+    },
+    {
+      title: "My Life in Full",
+      subtitle: "Work, Family, and Our Future",
+      author: "Indra Nooyi",
+      href: "https://en.wikipedia.org/wiki/Indra_Nooyi",
+      about: "The former chair and CEO of PepsiCo on her path from Madras to the top of a global company, and on making work and family fit together.",
+      accent: "#79A6CE"
+    }
+  ]
 };
 
 window.DATA = DATA;
